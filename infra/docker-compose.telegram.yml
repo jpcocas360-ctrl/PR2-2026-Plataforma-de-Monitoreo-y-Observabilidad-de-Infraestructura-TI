@@ -1,0 +1,5 @@
+services:
+  alertmanager:
+    volumes:
+      - ./local/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+      - ./local/telegram_bot_token:/run/secrets/telegram_bot_token:ro

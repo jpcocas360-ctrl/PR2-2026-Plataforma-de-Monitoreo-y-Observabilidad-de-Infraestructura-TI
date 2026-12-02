@@ -1,0 +1,11 @@
+groups:
+  - name: infraestructura
+    rules:
+      - alert: CPUAlta
+        expr: 100 * (1 - avg by (instance, host) (rate(node_cpu_seconds_total{job="node",mode="idle"}[2m]))) > 85
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "CPU alta en {{ $labels.host }}"
+          description: "CPU superior al 85% durante 5 minutos. Uso actual: {{ $value | printf \"%.1f\" }}%. Responsable: Juan Pablo Coca Soliz."

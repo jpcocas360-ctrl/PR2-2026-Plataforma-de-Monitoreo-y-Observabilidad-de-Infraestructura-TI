@@ -120,6 +120,14 @@ El cronograma contiene **nueve fases y 36 tareas**, del 12 de agosto al 11 de di
     └── juan-pablo-coca-soliz.txt
 ```
 
-El repositorio contiene actualmente documentación y planificación. La implementación técnica se irá incorporando conforme se complete; no se debe asumir que los servicios ya están desplegados hasta que el Gantt y la evidencia de pruebas lo confirmen.
+El repositorio contiene documentación, planificación y la configuración inicial del MVP en infra/. El despliegue en la VM y las pruebas de aceptación deben confirmarse mediante evidencia; incorporar código no equivale a aprobar las pruebas.
 
 **Fecha prevista de entrega:** 11 de diciembre de 2026.
+
+## Implementación inicial del MVP
+
+- [Manual de despliegue y pruebas](infra/README.md).
+- [Configuración Docker Compose](infra/docker-compose.yml).
+- [Registro de pruebas](docs/pruebas/registro-mvp.md).
+
+La base incorpora los cuatro servicios, la recolección cada 15 segundos, la retención de 15 días, el dashboard de infraestructura y la regla de alerta. La conexión real a Telegram se habilita localmente sin guardar secretos en Git.

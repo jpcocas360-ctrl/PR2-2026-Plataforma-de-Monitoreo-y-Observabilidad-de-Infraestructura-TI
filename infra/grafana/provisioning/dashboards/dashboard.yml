@@ -1,0 +1,11 @@
+apiVersion: 1
+providers:
+  - name: ByteCraft
+    orgId: 1
+    folder: ByteCraft Solutions
+    type: file
+    disableDeletion: true
+    editable: true
+    allowUiUpdates: true
+    options:
+      path: /etc/grafana/dashboards
