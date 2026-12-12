@@ -1,11 +1,48 @@
 groups:
-  - name: infraestructura
+  - name: bytecraft_sensores_ti
     rules:
       - alert: CPUAlta
-        expr: 100 * (1 - avg by (instance, host) (rate(node_cpu_seconds_total{job="node",mode="idle"}[2m]))) > 85
-        for: 5m
+        expr: 100 * (1 - avg by (instance, host) (rate(node_cpu_seconds_total{job="node",mode="idle"}[30s]))) > 85
+        for: 10s
         labels:
           severity: critical
+          host: Lab-SO2-Prueba
         annotations:
-          summary: "CPU alta en {{ $labels.host }}"
-          description: "CPU superior al 85% durante 5 minutos. Uso actual: {{ $value | printf \"%.1f\" }}%. Responsable: Juan Pablo Coca Soliz."
+          summary: "[Sensor CPU] Uso critico de procesador en Lab-SO2-Prueba"
+          description: "El consumo de CPU supero el 85%."
+      - alert: MemoriaRAMAlta
+        expr: (1 - (node_memory_MemAvailable_bytes{job="node"} / node_memory_MemTotal_bytes{job="node"})) * 100 > 85
+        for: 10s
+        labels:
+          severity: critical
+          host: Lab-SO2-Prueba
+        annotations:
+          summary: "[Sensor RAM] Saturacion de memoria en Lab-SO2-Prueba"
+          description: "El uso de memoria RAM supero el 85%."
+      - alert: DiscoRaizLleno
+        expr: (1 - (node_filesystem_avail_bytes{job="node",mountpoint="/"} / node_filesystem_size_bytes{job="node",mountpoint="/"})) * 100 > 80
+        for: 10s
+        labels:
+          severity: warning
+          host: Lab-SO2-Prueba
+        annotations:
+          summary: "[Sensor Disco] Poco espacio en particion raiz (/) de Lab-SO2-Prueba"
+          description: "El disco raiz supero el 80% de ocupacion."
+      - alert: CargaSistemaAlta
+        expr: node_load1{job="node"} > 2.0
+        for: 10s
+        labels:
+          severity: warning
+          host: Lab-SO2-Prueba
+        annotations:
+          summary: "[Sensor Load] Cola de procesos elevada en Lab-SO2-Prueba"
+          description: "El Load Average (1m) supero 2.0."
+      - alert: TraficoRedAlto
+        expr: rate(node_network_receive_bytes_total{job="node",device!="lo"}[30s]) + rate(node_network_transmit_bytes_total{job="node",device!="lo"}[30s]) > 5242880
+        for: 10s
+        labels:
+          severity: warning
+          host: Lab-SO2-Prueba
+        annotations:
+          summary: "[Sensor Red] Pico de trafico de red en Lab-SO2-Prueba"
+          description: "El trafico combinado RX+TX supero 5 MB/s."

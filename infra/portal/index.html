@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ByteCraft Monitor TI — Plataforma de Observabilidad</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">BC</div>
+      <div>
+        <div class="brand-title">ByteCraft Infrastructure Manager</div>
+        <div class="brand-sub">Plataforma Centralizada de Monitoreo y Alertas Omnicanal</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <a class="pill-btn" href="http://localhost:3000" target="_blank">Explorar en Grafana</a>
+      <button class="pill-btn primary" onclick="loadAll()">Sincronizar</button>
+    </div>
+  </header>
+
+  <nav class="uwe-navbar">
+    <button class="uwe-tab active" onclick="switchView('overview', this)">Overview</button>
+    <button class="uwe-tab" onclick="switchView('monitors', this)">Monitors</button>
+    <button class="uwe-tab" onclick="switchView('alarms', this)">Alarms &amp; Thresholds</button>
+    <button class="uwe-tab" onclick="switchView('reports', this)">Reports</button>
+    <button class="uwe-tab" onclick="switchView('settings', this)">Settings &amp; Agents</button>
+  </nav>
+
+  <div class="uwe-subbar">
+    <div id="uwe-breadcrumb">Resumen Operativo de Infraestructura</div>
+    <div><span class="live-dot"></span><span id="last-sync">Conectando...</span></div>
+  </div>
+
+  <main class="container">
+
+    <!-- VISTA 1: OVERVIEW -->
+    <section id="view-overview" class="uwe-view active">
+      <div class="status-strip">
+        <div class="status-box" style="border-top:4px solid #dc2626;">
+          <div><div class="status-count" id="cnt-crit" style="color:#dc2626;">0</div><div class="status-label">CRITICAL ALARMS</div></div>
+          <div class="status-icon icon-crit">!</div>
+        </div>
+        <div class="status-box" style="border-top:4px solid #d97706;">
+          <div><div class="status-count" id="cnt-warn" style="color:#d97706;">0</div><div class="status-label">WARNING ALARMS</div></div>
+          <div class="status-icon icon-warn">▲</div>
+        </div>
+        <div class="status-box" style="border-top:4px solid #16a34a;">
+          <div><div class="status-count" id="cnt-clear" style="color:#16a34a;">0</div><div class="status-label">NODES UP</div></div>
+          <div class="status-icon icon-ok">✓</div>
+        </div>
+        <div class="status-box" style="border-top:4px solid #2563eb;">
+          <div><div class="status-count" id="cnt-rules" style="color:#2563eb;">0</div><div class="status-label">ACTIVE SENSORS</div></div>
+          <div class="status-icon icon-info">#</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">
+          <span>Telemetría en Tiempo Real — Selección de Servidor</span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <label for="host-selector" style="font-size:0.8rem;color:#4b5563;font-weight:600;">Vista:</label>
+            <select id="host-selector" onchange="onHostChange()" style="width:auto;min-width:210px;padding:5px 10px;font-weight:600;">
+              <option value="">Toda la Flota (Promedio Global)</option>
+            </select>
+          </div>
+        </div>
+        <div id="selected-host-banner" style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid #e85d2a;border-radius:6px;padding:10px 14px;margin-bottom:14px;font-size:0.82rem;">
+          <span><strong>Servidor:</strong> <span id="sel-name">Flota Completa</span></span>
+          <span><strong>Endpoint / IP:</strong> <code id="sel-ip">Todos los nodos</code></span>
+          <span><strong>Sistema:</strong> <span id="sel-os">Linux / Multi-nodo</span></span>
+          <span><strong>Uptime:</strong> <span id="sel-uptime">Continuo</span></span>
+          <span id="sel-badge" class="badge-sev sev-ok" style="margin-left:auto;">EN LÍNEA</span>
+        </div>
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-top"><span>Uso de CPU</span><span>Umbral: 85%</span></div>
+            <div class="metric-num" id="val-cpu">-- %</div>
+            <div class="bar-track"><div class="bar-fill" id="bar-cpu"></div></div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-top"><span>Memoria RAM</span><span>Umbral: 85%</span></div>
+            <div class="metric-num" id="val-ram">-- %</div>
+            <div class="bar-track"><div class="bar-fill" id="bar-ram"></div></div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-top"><span>Disco Raíz (/)</span><span>Umbral: 80%</span></div>
+            <div class="metric-num" id="val-disk">-- %</div>
+            <div class="bar-track"><div class="bar-fill" id="bar-disk"></div></div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-top"><span>Carga del Sistema &amp; Red</span><span>1 min</span></div>
+            <div class="metric-num" id="val-load">--</div>
+            <div style="font-size:0.78rem;color:#6b7280;" id="val-net">RX: -- | TX: --</div>
+          </div>
+        </div>
+
+        <div class="chart-wrap">
+          <div class="chart-legend">
+            <strong>Tendencia en Vivo (Últimas muestras):</strong>
+            <span class="dot-cpu">● CPU (%)</span>
+            <span class="dot-ram">● Memoria RAM (%)</span>
+          </div>
+          <canvas id="liveChart" height="85" style="width:100%;display:block;"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA 2: MONITORS + MAPA TOPOLÓGICO SVG -->
+    <section id="view-monitors" class="uwe-view">
+      <div class="panel">
+        <div class="panel-title">
+          <span>Mapa Topológico de Máquinas Virtuales y Agentes</span>
+          <span style="font-size:0.78rem;color:#6b7280;">Topología estrella en tiempo real</span>
+        </div>
+        <div id="topology-map" style="background:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:12px;margin-bottom:16px;"></div>
+
+        <div class="panel-title" style="margin-top:8px;">
+          <span>Inventario Detallado de Hosts</span>
+          <span style="font-size:0.78rem;color:#6b7280;">Todos los sensores activos se aplican automáticamente a esta flota</span>
+        </div>
+        <table>
+          <thead>
+            <tr><th>Estado</th><th>Nombre del Host</th><th>Endpoint / IP</th><th>Agente</th><th>Sistema / Kernel</th><th>Tiempo Encendido</th></tr>
+          </thead>
+          <tbody id="targets-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- VISTA 3: ALARMS & THRESHOLDS -->
+    <section id="view-alarms" class="uwe-view">
+      <div class="panel">
+        <div class="panel-title">
+          <span>Consola de Incidentes en Vivo</span>
+          <div class="filter-bar" id="alarm-chips" style="margin:0;">
+            <button class="chip active" onclick="setAlarmFilter('all', this)">Todos</button>
+            <button class="chip" onclick="setAlarmFilter('critical', this)">Críticos</button>
+            <button class="chip" onclick="setAlarmFilter('warning', this)">Advertencias</button>
+          </div>
+        </div>
+        <table>
+          <thead>
+            <tr><th>Severidad</th><th>Sensor Disparado</th><th>Causa Raíz / Descripción</th><th>Servidor</th><th>Endpoint</th></tr>
+          </thead>
+          <tbody id="alarms-body"></tbody>
+        </table>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">
+          <span>Catálogo de Sensores Preconfigurados (Activación en 1 Clic para toda la flota)</span>
+          <span style="font-size:0.78rem;color:#6b7280;">Activa con valores recomendados o personaliza antes de aplicar</span>
+        </div>
+        <div class="catalog-grid" id="catalog-grid"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">
+          <span>Sensores Activos en tus Máquinas Virtuales</span>
+          <button class="btn-sm save" onclick="toggleAdvancedForm()">+ Nuevo Sensor Personalizado</button>
+        </div>
+        <table>
+          <thead>
+            <tr><th>Sensor</th><th>Descripción Funcional</th><th>Ventana</th><th>Severidad</th><th>Acciones</th></tr>
+          </thead>
+          <tbody id="rules-body"></tbody>
+        </table>
+
+        <div id="advanced-editor" style="display:none;margin-top:14px;padding-top:14px;border-top:1px solid var(--border);">
+          <div style="font-size:0.84rem;font-weight:700;margin-bottom:8px;" id="editor-title">Configurar Parámetros del Sensor</div>
+          <div class="form-grid" style="margin-top:0;padding-top:0;border:none;">
+            <input id="r-name" placeholder="Código del sensor (ej. RedInestable)" />
+            <input id="r-desc" placeholder="Descripción legible para el técnico" />
+            <input id="r-for" value="10s" placeholder="Ventana (10s)" />
+            <select id="r-sev"><option value="critical">critical</option><option value="warning">warning</option></select>
+            <div style="display:flex;gap:6px;grid-column:span 2;">
+              <button id="btn-save" class="btn-sm save" onclick="saveRule()">Guardar Cambios</button>
+              <button id="btn-cancel" class="btn-sm" onclick="cancelEdit()">Cerrar</button>
+            </div>
+          </div>
+          <div style="margin-top:8px;">
+            <label style="font-size:0.76rem;color:#6b7280;">Regla técnica subyacente (validada automáticamente):</label>
+            <input id="r-expr" style="font-family:monospace;font-size:0.8rem;margin-top:4px;" placeholder="Expresión PromQL" />
+          </div>
+          <div id="rule-error" class="alert-error"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA 4: REPORTS (VENTANA TEMPORAL + MULTIFORMATO + BÓVEDA PERSISTENTE) -->
+    <section id="view-reports" class="uwe-view">
+      <div class="panel">
+        <div class="panel-title">
+          <span>Generador de Reportes Históricos y Auditoría SLA</span>
+          <div class="filter-bar" id="period-chips" style="margin:0;">
+            <button class="chip active" onclick="selectPeriod('day', this)">Último Día (24h)</button>
+            <button class="chip" onclick="selectPeriod('month', this)">Último Mes (30d)</button>
+            <button class="chip" onclick="selectPeriod('year', this)">Último Año (365d)</button>
+          </div>
+        </div>
+
+        <p style="font-size:0.84rem;color:#4b5563;margin-top:0;">
+          Selecciona el formato deseado. El documento se calculará con las métricas históricas de Prometheus para el período elegido, se descargará automáticamente y quedará respaldado en el historial de la empresa:
+        </p>
+
+        <div class="catalog-grid" style="margin-bottom:14px;">
+          <div class="sensor-pack">
+            <div>
+              <div class="pack-head"><span class="pack-title">Documento Ejecutivo</span><span class="badge-sev sev-critical">PDF</span></div>
+              <div class="pack-desc" style="margin-top:6px;">Incluye barras gráficas de rendimiento, SLA de disponibilidad, inventario de hosts y políticas activas.</div>
+            </div>
+            <div class="pack-actions"><button class="pill-btn primary" onclick="createReport('pdf')">Generar y Guardar PDF</button></div>
+          </div>
+
+          <div class="sensor-pack">
+            <div>
+              <div class="pack-head"><span class="pack-title">Hoja de Cálculo</span><span class="badge-sev sev-ok">CSV / Excel</span></div>
+              <div class="pack-desc" style="margin-top:6px;">Tabla estructurada con promedios, máximos y estados por servidor lista para abrir en Excel.</div>
+            </div>
+            <div class="pack-actions"><button class="pill-btn green" onclick="createReport('csv')">Generar y Guardar CSV</button></div>
+          </div>
+
+          <div class="sensor-pack">
+            <div>
+              <div class="pack-head"><span class="pack-title">Snapshot de Auditoría</span><span class="badge-sev sev-info">JSON</span></div>
+              <div class="pack-desc" style="margin-top:6px;">Volcado completo de telemetría, reglas y estado de flota para respaldo técnico o integración API.</div>
+            </div>
+            <div class="pack-actions"><button class="pill-btn" onclick="createReport('json')">Generar y Guardar JSON</button></div>
+          </div>
+        </div>
+
+        <div id="rep-status" style="font-size:0.82rem;font-weight:600;color:#15803d;margin-bottom:10px;"></div>
+
+        <div class="panel-title" style="margin-top:12px;">
+          <span>Vista Previa del Período Seleccionado</span>
+          <span id="preview-period-label" style="font-size:0.78rem;color:#6b7280;">Diario (Últimas 24 horas)</span>
+        </div>
+        <table>
+          <thead>
+            <tr><th>Indicador de Infraestructura</th><th>Promedio / Lectura</th><th>Pico Máximo / Umbral</th><th>Estado SLA</th></tr>
+          </thead>
+          <tbody id="report-preview-body"></tbody>
+        </table>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">
+          <span>Bóveda Histórica de Reportes Almacenados (Retención Empresarial)</span>
+          <span style="font-size:0.78rem;color:#6b7280;">Persistido en volumen /app/data/reports</span>
+        </div>
+        <table>
+          <thead>
+            <tr><th>ID Reporte</th><th>Fecha de Emisión</th><th>Período Evaluado</th><th>Formato</th><th>SLA Flota</th><th>Tamaño</th><th>Acciones</th></tr>
+          </thead>
+          <tbody id="reports-history-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- VISTA 5: SETTINGS & AGENTS -->
+    <section id="view-settings" class="uwe-view">
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-title"><span>Canales de Notificación Omnicanal</span></div>
+          <table>
+            <thead><tr><th>Canal</th><th>Rol Operativo</th><th>Estado</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Telegram Bot</strong></td><td>Canal Base de Alertas Instantáneas</td><td><label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" id="chk-telegram" checked onchange="toggleChannels()" style="width:auto;"> <span id="lbl-telegram" class="badge-sev sev-ok">Activo</span></label></td></tr>
+              <tr><td><strong>Meta WhatsApp Cloud API</strong></td><td>Notificaciones Móviles Oficiales v21.0</td><td><label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" id="chk-whatsapp" checked onchange="toggleChannels()" style="width:auto;"> <span id="lbl-whatsapp" class="badge-sev sev-ok">Activo</span></label></td></tr>
+              <tr><td><strong>Discord Webhook</strong></td><td>Sala de Operaciones NOC</td><td><label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" id="chk-discord" checked onchange="toggleChannels()" style="width:auto;"> <span id="lbl-discord" class="badge-sev sev-ok">Activo</span></label></td></tr>
+            </tbody>
+          </table>
+          <div style="margin-top:14px;">
+            <label style="font-size:0.82rem;font-weight:600;display:block;margin-bottom:6px;">Número Receptor Oficial WhatsApp (con código de país):</label>
+            <div style="display:flex;gap:8px;">
+              <input id="wa-to" placeholder="59177430335" />
+              <button class="pill-btn green" onclick="saveWa()">Actualizar</button>
+            </div>
+            <div id="wa-msg" style="font-size:0.8rem;color:#15803d;margin-top:6px;"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title"><span>Despliegue de Agentes en Nodos Cliente (Linux)</span></div>
+          <p style="font-size:0.84rem;color:#4b5563;line-height:1.5;margin-top:0;">
+            Ejecuta este comando en cada máquina virtual o servidor Linux que desees incorporar. Al conectarse, heredará automáticamente todos los sensores activos del catálogo:
+          </p>
+          <pre class="cli-box">curl -sSL http://127.0.0.1:8080/install.sh | sudo bash</pre>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

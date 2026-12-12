@@ -1,0 +1,5 @@
+
+# Secretos y configuracion local de canales
+infra/local/
+*.env
+__pycache__/

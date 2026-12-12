@@ -1,0 +1,272 @@
+:root {
+  --bg-page: #f4f6f9;
+  --bg-surface: #ffffff;
+  --bg-nav: #1e232a;
+  --bg-subnav: #f8fafc;
+  --border: #dfe3e8;
+  --text-main: #1f2937;
+  --text-muted: #6b7280;
+  --brand-orange: #e85d2a;
+  --brand-green: #16a34a;
+  --crit-red: #dc2626;
+  --warn-amber: #d97706;
+  --info-blue: #2563eb;
+  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.05);
+}
+
+* { box-sizing: border-box; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
+body { margin: 0; background: var(--bg-page); color: var(--text-main); }
+
+/* Top Enterprise Header */
+.topbar {
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand-logo {
+  width: 32px; height: 32px; border-radius: 6px;
+  background: linear-gradient(135deg, #16a34a, #e85d2a);
+  color: #fff; font-weight: 800; display: grid; place-items: center; font-size: 0.95rem;
+}
+.brand-title { font-size: 1.15rem; font-weight: 700; color: #111827; }
+.brand-sub { font-size: 0.78rem; color: var(--text-muted); }
+
+.top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.pill-btn {
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--text-main);
+  padding: 7px 13px;
+  border-radius: 5px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.pill-btn:hover { background: #f3f4f6; }
+.pill-btn.primary { background: var(--brand-orange); border-color: var(--brand-orange); color: #fff; }
+.pill-btn.primary:hover { background: #d14d1d; }
+.pill-btn.green { background: var(--brand-green); border-color: var(--brand-green); color: #fff; }
+
+/* UWE Primary Navigation Bar */
+.uwe-navbar {
+  background: var(--bg-nav);
+  padding: 0 24px;
+  display: flex;
+  gap: 2px;
+  overflow-x: auto;
+}
+.uwe-tab {
+  background: transparent;
+  border: none;
+  color: #d1d5db;
+  padding: 12px 18px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+}
+.uwe-tab:hover { color: #ffffff; background: rgba(255,255,255,0.06); }
+.uwe-tab.active {
+  color: #ffffff;
+  background: #111418;
+  border-bottom-color: var(--brand-orange);
+}
+
+/* UWE Sub-Navigation Bar */
+.uwe-subbar {
+  background: var(--bg-subnav);
+  border-bottom: 1px solid var(--border);
+  padding: 8px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+.live-dot {
+  display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--brand-green); margin-right: 6px;
+}
+
+/* Main Container */
+.container { max-width: 1240px; margin: 20px auto; padding: 0 24px; }
+.uwe-view { display: none; }
+.uwe-view.active { display: block; }
+
+.section-header {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 14px; flex-wrap: wrap; gap: 8px;
+}
+.section-title { font-size: 1.05rem; font-weight: 700; color: #111827; margin: 0; }
+
+/* Status Summary Cards (Applications Manager Style) */
+.status-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.status-box {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: var(--shadow-sm);
+}
+.status-count { font-size: 1.65rem; font-weight: 700; line-height: 1.1; }
+.status-label { font-size: 0.82rem; color: var(--text-muted); margin-top: 3px; }
+.status-icon {
+  width: 34px; height: 34px; border-radius: 50%;
+  display: grid; place-items: center; font-weight: 800; font-size: 0.95rem;
+}
+.icon-crit { background: #fee2e2; color: var(--crit-red); }
+.icon-warn { background: #fef3c7; color: var(--warn-amber); }
+.icon-ok { background: #dcfce7; color: var(--brand-green); }
+.icon-info { background: #dbeafe; color: var(--info-blue); }
+
+/* Panels & Resource Gauges */
+.panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 18px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-sm);
+}
+.panel-title {
+  font-size: 0.95rem; font-weight: 700; color: #111827;
+  margin: 0 0 14px 0; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+}
+.metric-card {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 14px;
+  background: #fcfcfd;
+}
+.metric-top { display: flex; justify-content: space-between; font-size: 0.83rem; color: var(--text-muted); }
+.metric-num { font-size: 1.55rem; font-weight: 700; margin: 8px 0; color: #111827; }
+.bar-track { height: 7px; background: #e5e7eb; border-radius: 999px; overflow: hidden; }
+.bar-fill { height: 100%; background: var(--brand-green); width: 0%; transition: width 0.3s ease; }
+
+/* Filter Chips */
+.filter-bar { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; align-items: center; }
+.chip {
+  background: #f3f4f6; border: 1px solid var(--border); color: var(--text-main);
+  padding: 4px 11px; border-radius: 4px; font-size: 0.78rem; font-weight: 600; cursor: pointer;
+}
+.chip.active { background: #1e232a; color: #fff; border-color: #1e232a; }
+
+/* Enterprise Tables */
+table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+th {
+  background: #f8fafc; color: var(--text-muted); font-weight: 700;
+  text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border);
+}
+td { padding: 10px 12px; border-bottom: 1px solid #eef0f3; vertical-align: middle; }
+tr:hover td { background: #f9fafb; }
+code.promql {
+  font-family: Consolas, monospace; font-size: 0.78rem;
+  background: #f1f5f9; color: #0f172a; padding: 3px 6px; border-radius: 4px;
+}
+
+.badge-sev {
+  display: inline-block; padding: 3px 8px; border-radius: 4px;
+  font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+}
+.sev-critical { background: #fee2e2; color: #b91c1c; }
+.sev-warning { background: #fef3c7; color: #b45309; }
+.sev-ok { background: #dcfce7; color: #15803d; }
+
+/* Forms & Buttons */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1.2fr 0.75fr 0.7fr 0.8fr auto;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+input, select {
+  border: 1px solid #cbd5e1; background: #fff; color: var(--text-main);
+  padding: 8px 10px; border-radius: 5px; font-size: 0.84rem; width: 100%;
+}
+input:focus, select:focus { outline: 2px solid #93c5fd; border-color: var(--info-blue); }
+
+.btn-sm {
+  border: 1px solid var(--border); background: #fff; color: var(--text-main);
+  padding: 5px 10px; border-radius: 4px; font-size: 0.78rem; font-weight: 600; cursor: pointer;
+}
+.btn-sm.edit { border-color: #f59e0b; color: #b45309; background: #fffbeb; }
+.btn-sm.del { border-color: #ef4444; color: #b91c1c; background: #fef2f2; }
+.btn-sm.save { background: var(--info-blue); border-color: var(--info-blue); color: #fff; padding: 8px 14px; }
+
+.alert-error {
+  display: none; margin-top: 10px; padding: 10px 12px; border-radius: 5px;
+  background: #fef2f2; border: 1px solid #fca5a5; color: #b91c1c; font-size: 0.83rem;
+}
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+pre.cli-box {
+  background: #1e232a; color: #38bdf8; padding: 12px 14px; border-radius: 6px;
+  font-size: 0.82rem; overflow-x: auto; margin: 10px 0;
+}
+@media (max-width: 900px) {
+  .form-grid, .two-col { grid-template-columns: 1fr; }
+}
+
+/* Catálogo de Sensores Power-Ups y Gráficas */
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.sensor-pack {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+.sensor-pack.installed {
+  background: #f0fdf4;
+  border-color: #86efac;
+}
+.pack-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.pack-title { font-weight: 700; font-size: 0.9rem; color: #111827; }
+.pack-desc { font-size: 0.8rem; color: #4b5563; line-height: 1.4; }
+.pack-actions { display: flex; gap: 6px; margin-top: 4px; }
+.chart-wrap {
+  margin-top: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px;
+  background: #ffffff;
+}
+.chart-legend { display: flex; gap: 16px; font-size: 0.78rem; color: var(--text-muted); margin-bottom: 8px; }
+.dot-cpu { color: #e85d2a; font-weight: 700; }
+.dot-ram { color: #2563eb; font-weight: 700; }

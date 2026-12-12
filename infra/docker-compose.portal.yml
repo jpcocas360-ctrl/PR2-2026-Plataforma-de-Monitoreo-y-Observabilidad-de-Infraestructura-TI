@@ -1,0 +1,11 @@
+services:
+  saas-portal:
+    image: python:3.12-alpine
+    network_mode: host
+    restart: unless-stopped
+    volumes:
+      - ./portal:/app/portal
+      - ./prometheus:/etc/prometheus
+      - ./local:/app/local
+      - ./portal_data:/app/data
+    command: ["python", "-u", "/app/portal/app.py"]

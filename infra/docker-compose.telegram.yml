@@ -1,5 +1,16 @@
 services:
+  whatsapp-bridge:
+    image: python:3.12-alpine
+    restart: unless-stopped
+    network_mode: host
+    env_file:
+      - ./local/wa.env
+    volumes:
+      - ./local/whatsapp-bridge:/app:ro
+    command: ["python", "-u", "/app/bridge.py"]
+
   alertmanager:
     volumes:
       - ./local/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
       - ./local/telegram_bot_token:/run/secrets/telegram_bot_token:ro
+      - ./local/discord_webhook_url:/run/secrets/discord_webhook_url:ro
