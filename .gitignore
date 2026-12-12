@@ -3,3 +3,4 @@
 infra/local/
 *.env
 __pycache__/
+infra/portal_data/
