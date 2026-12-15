@@ -3,11 +3,11 @@
   <p><strong>Plataforma centralizada de observabilidad, gestión de sensores sin código y alertas omnicanal para servidores y máquinas virtuales.</strong></p>
 
   <p>
-    <a href="#-inicio-rápido-despliegue-en-5-minutos"><strong>Despliegue Rápido »</strong></a>
+    <a href="#instalación"><strong>Despliegue »</strong></a>
     .
-    <a href="#-arquitectura-y-modelado-uwe">Arquitectura y Diagramas</a>
+    <a href="##arquitectura-y-diseño">Arquitectura</a>
     .
-    <a href="#-edición-community-vs-bytecraft-cloud-saas">Planes y Licenciamiento</a>
+    <a href="##monitores-de-pago-vs.-byteCraft">Ventajas de usar ByteCraft</a>
   </p>
 
   <p>
@@ -71,7 +71,7 @@ Evidencia de disparo y resolución automática de alertas en tiempo real tras pr
 
 
 
-## Arquitectura y Modelado de despliegue
+## Arquitectura y diseño
 
 El diseño de la interfaz y los flujos de navegación siguen la metodología **UWE (UML-based Web Engineering)**, separando el plano de control del usuario (Portal SaaS) del plano de recolección de métricas y enrutamiento de alertas.
 
@@ -86,9 +86,7 @@ El diseño de la interfaz y los flujos de navegación siguen la metodología **U
 <!-- [PEGAR AQUÍ IMAGEN O BLOQUE ```plantuml DEL DIAGRAMA DE NAVEGACIÓN UWE] -->
 <img width="1162" height="210" alt="image" src="https://github.com/user-attachments/assets/61a359c0-e70b-4b14-8e4d-aee6e861f225" />
 
-## Inicio (5 Minutos)
-
-### Opción A: Instalación
+## Instalación
 
 1. Clonar el repositorio en el servidor maestro (Ubuntu/Debian con Docker):
    ```bash
@@ -98,6 +96,8 @@ El diseño de la interfaz y los flujos de navegación siguen la metodología **U
 2. Configurar credenciales de canales omnicanal:
    ```bash
    mkdir -p local
+   ```
+   ```bash
    cp .env.example local/telegram.env
    ```
 3. Editar local/telegram.env y local/wa.env con los tokens de Telegram, Discord y Meta WhatsApp API
