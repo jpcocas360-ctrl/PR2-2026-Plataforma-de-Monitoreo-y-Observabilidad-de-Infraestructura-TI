@@ -1,133 +1,139 @@
-# Plataforma de Monitoreo y Observabilidad de Infraestructura TI
+<div align="center">
+  <h1>ByteCraft Infrastructure Manager</h1>
+  <p><strong>Plataforma centralizada de observabilidad, gestión de sensores sin código y alertas omnicanal para servidores y máquinas virtuales.</strong></p>
 
-**Equipo:** ByteCraft Solutions · **Asignatura:** Sistemas Operativos 2 · **Gestión:** 2026
+  <p>
+    <a href="#-inicio-rápido-despliegue-en-5-minutos"><strong>Despliegue Rápido »</strong></a>
+    .
+    <a href="#-arquitectura-y-modelado-uwe">Arquitectura y Diagramas</a>
+    .
+    <a href="#-edición-community-vs-bytecraft-cloud-saas">Planes y Licenciamiento</a>
+  </p>
 
-## Resumen
+  <p>
+    <img src="https://img.shields.io/badge/Docker-Compose-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker" />
+    <img src="https://img.shields.io/badge/Prometheus-Alerting-E6522C?style=flat-square&logo=prometheus&logoColor=white" alt="Prometheus" />
+    <img src="https://img.shields.io/badge/Grafana-Dashboards-F46800?style=flat-square&logo=grafana&logoColor=white" alt="Grafana" />
+    <img src="https://img.shields.io/badge/Alertas-WhatsApp%20%7C%20Telegram%20%7C%20Discord-25D366?style=flat-square" alt="Omnicanal" />
+    <img src="https://img.shields.io/badge/Metodología-UWE-1F252E?style=flat-square" alt="UWE" />
+  </p>
+</div>
+<!-- ===================================================================== -->
+<!-- HUECO 1: CAPTURA PRINCIPAL DEL PORTAL (OVERVIEW + MÉTRICAS EN VIVO)   -->
+<!-- Tip: Borra este comentario, haz clic aquí y presiona Ctrl + V         -->
+<!-- ===================================================================== -->
+<div align="center">
+  <!-- [PEGAR AQUÍ CAPTURA DE PANTALLA DE LA VISTA OVERVIEW DEL PORTAL] -->
+<img width="1366" height="699" alt="image" src="https://github.com/user-attachments/assets/a285401e-9c68-4ec7-8b53-e9b055cd0b5a" />
 
-En los laboratorios universitarios, los fallos de servidores y la saturación de recursos pueden detectarse cuando ya interrumpen las actividades académicas. El personal de TI necesita conocer el estado de los equipos y recibir avisos oportunos para investigar antes de una interrupción. Este proyecto implementa y demuestra ese flujo preventivo en un entorno de prueba, sin afirmar una reducción cuantificada del downtime institucional.
+</div>
 
-**Entrega prevista:** 11 de diciembre de 2026. **Estado al 14 de octubre:** fases 1–3 completadas; preparación de infraestructura en curso. Docker y Docker Compose figuran al 30 % en el Gantt. Prometheus, Grafana, agentes, dashboards y alertas aún deben implementarse y validarse según el cronograma.
+## ¿Qué es ByteCraft Infrastructure Manager?
 
-## Usuarios y valor esperado
+**ByteCraft Infrastructure Manager** es una solución opensource de monitoreo y observabilidad de infraestructura TI diseñada para **PyMEs, laboratorios universitarios y equipos de operaciones** que necesitan vigilar sus servidores Linux y máquinas virtuales sin contratar un servicio de pago ni configurar paneles complejos en cada equipo.
 
-- **Usuario principal: administrador o responsable de TI.** Necesita consultar el estado y las tendencias de CPU, memoria, almacenamiento y red, y recibir avisos accionables.
-- **Personal de soporte.** Necesita datos para investigar incidentes sin diagnosticar a ciegas.
-- **Docentes y estudiantes.** Son beneficiarios indirectos si la detección oportuna permite intervenir antes de afectar las actividades.
+* **Sensores a 1 Clic:** Catálogo listo para usar (CPU, RAM, Disco, Load Average, Tráfico de Red y Pérdida de Paquetes) con validación sintáctica automática y recarga en caliente.
+* **Alertas Omnicanal Reales:** Notificaciones instantáneas de incidente (`FIRING`) y recuperación (`RESOLVED`) enviadas simultáneamente a **Meta WhatsApp Cloud API**, **Telegram** y **Discord**, con control individual por canal.
+* **Bóveda Histórica de Reportes SLA:** Generación y almacenamiento persistente de auditorías diarias (`24h`), mensuales (`30d`) y anuales (`365d`) en formatos **PDF ejecutivo**, **CSV (Excel)** y **JSON**.
+* **Arquitectura Desacoplada:** Un único servidor central recopila métricas de toda la flota mediante agentes ligeros (`node-exporter`) de bajo consumo.
 
-El problema parte del diagnóstico del equipo. El repositorio todavía no presenta registros institucionales ni mediciones de frecuencia o duración de incidentes. Para validar la necesidad, el equipo debe documentar una entrevista con un responsable de TI o una fuente verificable de incidentes. El prototipo medirá el funcionamiento técnico en el host de prueba; no permitirá afirmar por sí solo que bajó el downtime de la universidad.
+---
 
-## Objetivo y alcance
+## Recorrido Visual por la Plataforma
 
-**Objetivo general:** antes del 11 de diciembre de 2026, desplegar y demostrar en un entorno virtual de prueba una plataforma que recolecte métricas de un host, las presente en un dashboard y envíe a Telegram una alerta ante una condición crítica definida.
+### 1. Topología de Flota e Inventario de Agentes (`Monitors`)
+Visualización dinámica en estrella del servidor maestro conectado en tiempo real con cada máquina virtual o nodo cliente registrado.
 
-**Incluye:** VM sobre Proxmox VE; Docker Compose; Prometheus y Grafana; Node Exporter en un servidor Ubuntu de prueba; paneles de CPU, RAM, disco y red; una regla de alerta con notificación a Telegram; pruebas funcionales, documentación y demostración.
+<img width="1366" height="700" alt="image" src="https://github.com/user-attachments/assets/d48edde9-f97b-40b9-9d23-7243d02eee2f" />
 
-**Fuera del alcance del MVP:** despliegue en producción institucional, monitoreo de todos los laboratorios, alta disponibilidad, recuperación ante desastres, varios canales de notificación y medición cuantitativa del impacto institucional. SNMP Exporter y cAdvisor son ampliaciones; se abordarán después de aceptar el MVP y solo si hay tiempo y acceso.
 
-## MVP y criterios de aceptación
+### 2. Catálogo de Sensores y Consola de Incidentes (`Alarms & Thresholds`)
+Activación inmediata de reglas preconfiguradas para toda la flota o creación de sensores personalizados con validación automática.
 
-El MVP es un despliegue reproducible de Prometheus y Grafana con Docker Compose en la VM `Lab-SO2-Prueba`, que recibe métricas mediante Node Exporter, muestra CPU, memoria, disco y red, y envía una alerta de prueba a Telegram.
+<img width="1366" height="700" alt="image" src="https://github.com/user-attachments/assets/33626fe2-8003-4f38-8468-9fff7062a13b" />
+<img width="1366" height="704" alt="image" src="https://github.com/user-attachments/assets/671b59b0-7935-44c1-aa2e-f0b5b981d743" />
 
-- **Servicios:** Prometheus y Grafana arrancan desde la configuración versionada, quedan accesibles y conservan sus datos configurados después de reiniciar.
-- **Recolección:** el target de Node Exporter aparece `UP` en Prometheus y devuelve muestras recientes del host acordado.
-- **Dashboard:** Grafana muestra datos identificados y unidades legibles para CPU, memoria, disco y red.
-- **Alerta:** con CPU superior al 85 % durante más de cinco minutos continuos, la regla genera una alerta de severidad alta y se recibe el mensaje en el bot `ByteCraft_AlertBot`. Responsable de atenderla: Juan Pablo Coca Soliz.
-- **Repetibilidad:** un integrante distinto de quien preparó el despliegue completa el procedimiento siguiendo el manual y registra cualquier paso confuso.
 
-Las pruebas previstas cubren arranque, recolección, dashboard, activación controlada de alertas, persistencia y repetición por otro integrante. Las pruebas de carga se ejecutarán después de las pruebas funcionales, con límites seguros y registro del consumo de recursos. La configuración o prueba independiente del webhook de Telegram no sustituye la prueba end-to-end de la alerta desde Prometheus.
+### 3. Centro de Auditoría y Bóveda Histórica (`Reports`)
+Cálculo automático de disponibilidad (`SLA %`), vista previa consolidada y almacenamiento persistente para auditorías gerenciales.
 
-## Arquitectura y decisiones técnicas
+<!-- [PEGAR AQUÍ CAPTURA DE LA PESTAÑA REPORTS Y SU HISTORIAL] -->
+<img width="1364" height="702" alt="image" src="https://github.com/user-attachments/assets/44c7e25e-3132-4fad-840c-311d35033f5a" />
+<img width="1366" height="695" alt="image" src="https://github.com/user-attachments/assets/66d53534-257e-40bb-8b5a-93864d449bde" />
 
-```text
-Proxmox VE
-└── VM Ubuntu Server 24.04: Lab-SO2-Prueba
-    ├── Docker Compose
-    │   ├── Prometheus ← scrape cada 15 s ← Node Exporter
-    │   └── Grafana ← dashboards y consultas a Prometheus
-    └── Alerta de CPU → Telegram: ByteCraft_AlertBot
+
+### 4. Notificaciones Móviles Omnicanal (`WhatsApp / Telegram / Discord`)
+Evidencia de disparo y resolución automática de alertas en tiempo real tras pruebas de estrés de CPU y carga del sistema.
+
+<!-- [PEGAR AQUÍ CAPTURA DE LAS ALERTAS RECIBIDAS EN WHATSAPP / DISCORD / TELEGRAM] -->
+<img width="1293" height="724" alt="image" src="https://github.com/user-attachments/assets/b3185d2e-b64a-4b74-8dfb-6abdde633bbb" />
+<img width="1366" height="740" alt="image" src="https://github.com/user-attachments/assets/77a534f9-2df0-445c-8823-d6bd6b8dd925" />
+
+
+
+## Arquitectura y Modelado de despliegue
+
+El diseño de la interfaz y los flujos de navegación siguen la metodología **UWE (UML-based Web Engineering)**, separando el plano de control del usuario (Portal SaaS) del plano de recolección de métricas y enrutamiento de alertas.
+
+### Diagrama de Despliegue (Infraestructura Central y Nodos Cliente)
+
+<!-- [PEGAR AQUÍ IMAGEN O BLOQUE ```plantuml DEL DIAGRAMA DE DESPLIEGUE] -->
+<img width="1000" height="1037" alt="image" src="https://github.com/user-attachments/assets/b1db292c-2751-454d-a961-b1f7016028fa" />
+
+
+### Diagrama de Navegación y Escenario UWE
+
+<!-- [PEGAR AQUÍ IMAGEN O BLOQUE ```plantuml DEL DIAGRAMA DE NAVEGACIÓN UWE] -->
+<img width="1162" height="210" alt="image" src="https://github.com/user-attachments/assets/61a359c0-e70b-4b14-8e4d-aee6e861f225" />
+
+## Inicio (5 Minutos)
+
+### Opción A: Instalación
+
+1. Clonar el repositorio en el servidor maestro (Ubuntu/Debian con Docker):
+   ```bash
+   git clone https://github.com/jpcocas360-ctrl/PR2-2026-Plataforma-de-Monitoreo-y-Observabilidad-de-Infraestructura-TI.git
+   cd PR2-2026-Plataforma-de-Monitoreo-y-Observabilidad-de-Infraestructura-TI/infra
+   ```
+2. Configurar credenciales de canales omnicanal:
+   ```bash
+   mkdir -p local
+   cp .env.example local/telegram.env
+   ```
+3. Editar local/telegram.env y local/wa.env con los tokens de Telegram, Discord y Meta WhatsApp API
+Levantar la pila completa de observabilidad y el Portal SaaS:
+    ```bash
+    docker compose -f docker-compose.yml -f docker-compose.telegram.yml -f docker-compose.portal.yml up -d
+    ```
+4. Conectar desde tu estación de trabajo Windows (Túnel Seguro SSH) ejecutando el script incluido *infra/conectar_portal_windows.bat* y abrir en el navegador:
+
+Portal ByteCraft SaaS:
+   ```bash
+   http://localhost:8080
+   ```
+Dashboards Históricos Grafana: 
+   ```bash    
+    http://localhost:3000
+   ```
+## Opción B: Incorporar Nuevos Servidores o VMs Cliente (Agente 1-Línea)
+En cada máquina virtual o servidor Linux que se desee monitorear (en la misma red LAN/Bridged o mediante VPN Tailscale/WireGuard), ejecutar:
+```bash
+    curl -sSL http://<IP_SERVIDOR_MAESTRO>:8080/install.sh | sudo bash
 ```
+## Monitores de pago vs. ByteCraft
 
-- **VM:** Ubuntu Server 24.04, 2 vCPU, 4 GB RAM, disco de 32 GB, IP estática y firewall interno configurado. Nathan Ezequiaz Torrico validó el acceso por SSH.
-- **Métricas:** intervalo de scrape de 15 segundos y retención de Prometheus de 15 días, ajustada al disco de 32 GB.
-- **Alerta crítica:** CPU >85 % durante más de 5 minutos; severidad alta; atención a cargo de Juan Pablo Coca Soliz.
-- **Canal:** Telegram es el único canal del MVP. El equipo reporta el webhook de `ByteCraft_AlertBot` configurado y probado; falta conservar evidencia de la integración end-to-end prevista en el Gantt.
-- **Ampliaciones:** SNMP Exporter para métricas de red y cAdvisor para métricas de contenedores. No son dependencias para aceptar el MVP.
+| Servicio | Monitores de pago | ByteCraft |
+| :--- | :---: | :---: |
+| Monitoreo en tiempo real (CPU, RAM, Disco, Red) | Limitado | ✅ |
+| Gestión de Sensores  | Limitado | ✅ ilimitado y personalizables con PromQL|
+| Alertas | Limitado | ✅ Incluye whatsapp, telegram y discord |
+| Reportes | Limitado | ✅ |
+| Acceso al código fuente | Privado | ✅ Opensource |
 
-Las dependencias externas son acceso al hipervisor Proxmox y a la VM, conectividad entre host y contenedores, reglas de firewall, disponibilidad de Docker y acceso de salida a Telegram. La solución es un prototipo académico, no un servicio de producción.
+---
 
-## Datos, seguridad y calidad
+## Equipo de Desarrollo
 
-Se recolectarán métricas técnicas del host y disponibilidad de los targets; no se prevé recopilar datos personales. Los tokens, contraseñas y secretos de Telegram no se guardarán en Git. Se restringirán puertos y acceso administrativo, se cambiarán las credenciales predeterminadas de Grafana y se documentarán versiones, configuración y recuperación. Si se habilita SNMP como ampliación, se utilizarán credenciales de solo lectura.
-
-## Equipo y forma de trabajo
-
-| Integrante | Responsabilidad y entregables principales |
-|---|---|
-| **Juan Gabriel Ortega Orellana** | Coordinación, requisitos, UX, dashboards y consolidación de documentación. |
-| **Nathan Ezequiaz Torrico** | Proxmox, VM, Docker, conectividad y agentes de recolección. |
-| **Juan Pablo Coca Soliz** | Docker Compose, Prometheus, Grafana, reglas y alertas. |
-
-El Gantt asigna responsables y apoyo cruzado en varias tareas técnicas. Para integrar el trabajo, el equipo gestionará las tareas mediante GitHub Issues, cambios en ramas y revisión de otro integrante; revisará bloqueos y progreso semanalmente. Cada cambio debe dejar evidencia del criterio de aceptación correspondiente.
-
-## Plan de trabajo
-
-El cronograma contiene **nueve fases y 36 tareas**, del 12 de agosto al 11 de diciembre de 2026. Las tareas incluyen responsables, fechas, dependencias, entregables o criterios, clasificación MVP/ampliación, progreso y estado. Las fechas se solapan cuando hay trabajo paralelo; el Gantt es la fuente de detalle y estado vigente.
-
-| Fase | Periodo | Resultado principal |
-|---|---|---|
-| 1. Inicio y planificación | 12–31 ago | Problema, alcance, requisitos y objetivos definidos. |
-| 2. Investigación y diseño | 1–25 sep | Investigación técnica, arquitectura y entorno Proxmox. |
-| 3. Documentación y validación del diseño | 21 sep–7 oct | Informe inicial revisado y corregido. |
-| 4. Preparación de infraestructura | 23 sep–20 oct | VM, Docker y Docker Compose listos. Docker y Compose: 30 % al corte del 14 oct. |
-| 5. Despliegue de la plataforma | 19–30 oct | Prometheus, Grafana y comunicación validados. |
-| 6. Agentes y recolección | 28 oct–13 nov | Node Exporter integrado; SNMP y cAdvisor como ampliaciones. |
-| 7. Dashboards y visualización | 10–27 nov | Paneles de infraestructura integrados y revisados. |
-| 8. Alertas y pruebas | 23 nov–5 dic | Regla, Telegram, pruebas funcionales y evaluación de carga. |
-| 9. Documentación y entrega | 30 nov–11 dic | Manual, correcciones, informe y presentación final. |
-
-**Siguiente trabajo:** terminar Docker y Compose; desplegar Prometheus y Grafana; integrar Node Exporter y confirmar métricas; crear dashboard; validar alerta Telegram end-to-end; realizar pruebas; documentar y preparar la entrega. SNMP Exporter y cAdvisor no deben retrasar ese recorrido mínimo.
-
-## Riesgos y respuesta
-
-| Riesgo | Mitigación y señal de control |
-|---|---|
-| Caída de red de Proxmox que aísle los contenedores. | Comprobar conectividad y firewall en cada integración; registrar rutas y pasos de recuperación. |
-| Saturación del disco por retención o carga. | Mantener retención en 15 días, monitorear el disco del servidor central y ejecutar una prueba de estrés semanal. |
-| Fallo de integración entre exporter, Prometheus, Grafana y Telegram. | Probar temprano el flujo vertical, validar cada target y repetir la prueba end-to-end antes de la entrega. |
-| Indisponibilidad de una persona clave. | Mantener instrucciones versionadas, apoyo cruzado y una prueba de despliegue realizada por otro integrante. |
-
-## Documentos del proyecto
-
-- [Informe actualizado del proyecto (DOCX)](docs/proyecto/Informe_Proyecto_Monitoreo_Observabilidad.docx): alcance, objetivos, requisitos, arquitectura, seguridad, riesgos, preparación y pruebas.
-- [Presentación del proyecto (PDF)](docs/proyecto/Monitoreo%20de%20Infraestructura%20TI.pdf): resumen visual para exposición.
-- [Diagrama de Gantt corregido (Excel)](docs/planificacion/gantt.xlsx): tareas, responsables, dependencias, criterios, clasificación y avance.
-- [Perfiles del equipo](equipo/): roles y responsabilidades individuales.
-
-## Estructura del repositorio
-
-```text
-.
-├── README.md
-├── docs/
-│   ├── planificacion/
-│   │   └── gantt.xlsx
-│   └── proyecto/
-│       ├── Informe_Proyecto_Monitoreo_Observabilidad.docx
-│       └── Monitoreo de Infraestructura TI.pdf
-└── equipo/
-    ├── juan-gabriel-ortega-orellana.txt
-    ├── nathan-ezequiaz-torrico.txt
-    └── juan-pablo-coca-soliz.txt
-```
-
-El repositorio contiene documentación, planificación y la configuración inicial del MVP en infra/. El despliegue en la VM y las pruebas de aceptación deben confirmarse mediante evidencia; incorporar código no equivale a aprobar las pruebas.
-
-**Fecha prevista de entrega:** 11 de diciembre de 2026.
-
-## Implementación inicial del MVP
-
-- [Manual de despliegue y pruebas](infra/README.md).
-- [Configuración Docker Compose](infra/docker-compose.yml).
-- [Registro de pruebas](docs/pruebas/registro-mvp.md).
-
-La base incorpora los cuatro servicios, la recolección cada 15 segundos, la retención de 15 días, el dashboard de infraestructura y la regla de alerta. La conexión real a Telegram se habilita localmente sin guardar secretos en Git.
+* **Equipo:** ByteCraft Solutions
+* **Asignatura:** Sistemas Operativos 2 — Gestión 2026
+* **Integrantes:** Nathan E. Torrico T. · Juan Pablo Coca · Juan Gabriel Ortega
