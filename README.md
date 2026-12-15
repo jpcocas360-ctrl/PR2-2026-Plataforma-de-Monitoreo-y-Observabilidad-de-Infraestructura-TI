@@ -136,4 +136,7 @@ En cada máquina virtual o servidor Linux que se desee monitorear (en la misma r
 
 * **Equipo:** ByteCraft Solutions
 * **Asignatura:** Sistemas Operativos 2 — Gestión 2026
-* **Integrantes:** Nathan E. Torrico T. · Juan Pablo Coca · Juan Gabriel Ortega
+* **Integrantes:**
+*   · Nathan E. Torrico T.
+*   · Juan Pablo Coca - jpcocas360-ctrl
+*   · Juan Gabriel Ortega - Gabokino
