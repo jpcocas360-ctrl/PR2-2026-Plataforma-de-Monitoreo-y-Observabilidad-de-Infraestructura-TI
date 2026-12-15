@@ -5,9 +5,9 @@
   <p>
     <a href="#instalación"><strong>Despliegue »</strong></a>
     .
-    <a href="#arquitectura-y-diseño">Arquitectura</a>
+    <a href="#arquitectura-y-diseño">Arquitectura »</a>
     .
-    <a href="#monitores-de-pago-vs.-byteCraft">Ventajas de usar ByteCraft</a>
+    <a href="#monitores-de-pago-vs.-byteCraft">Ventajas de usar ByteCraft »</a>
   </p>
 
   <p>
@@ -115,7 +115,7 @@ Dashboards Históricos Grafana:
    ```bash    
     http://localhost:3000
    ```
-## Opción B: Incorporar Nuevos Servidores o VMs Cliente (Agente 1-Línea)
+## Incorporar Nuevos Servidores o VMs Cliente
 En cada máquina virtual o servidor Linux que se desee monitorear (en la misma red LAN/Bridged o mediante VPN Tailscale/WireGuard), ejecutar:
 ```bash
     curl -sSL http://<IP_SERVIDOR_MAESTRO>:8080/install.sh | sudo bash
@@ -125,9 +125,9 @@ En cada máquina virtual o servidor Linux que se desee monitorear (en la misma r
 | Servicio | Monitores de pago | ByteCraft |
 | :--- | :---: | :---: |
 | Monitoreo en tiempo real (CPU, RAM, Disco, Red) | Limitado | ✅ |
-| Gestión de Sensores  | Limitado | ✅ ilimitado y personalizables con PromQL|
+| Gestión de Sensores  | Limitado | ✅ Ilimitado y personalizables con PromQL|
 | Alertas | Limitado | ✅ Incluye whatsapp, telegram y discord |
-| Reportes | Limitado | ✅ |
+| Reportes | Limitado | ✅ Ilimitados|
 | Acceso al código fuente | Privado | ✅ Opensource |
 
 ---
