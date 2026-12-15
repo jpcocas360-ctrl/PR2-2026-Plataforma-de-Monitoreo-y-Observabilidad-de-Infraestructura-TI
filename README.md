@@ -1,13 +1,14 @@
 <div align="center">
   <h1>ByteCraft Infrastructure Manager</h1>
-  <p><strong>Plataforma centralizada de observabilidad, gestión de sensores sin código y alertas omnicanal para servidores y máquinas virtuales.</strong></p>
+  <p><strong>Plataforma de monitoreo para máquinas virtuales y servidores con gestión de sensores, gestión de alertas y reportes</strong></p>
 
   <p>
     <a href="#instalación"><strong>Despliegue »</strong></a>
     .
     <a href="#arquitectura-y-diseño">Arquitectura »</a>
     .
-    <a href="#monitores-de-pago-vs.-byteCraft">Ventajas de usar ByteCraft »</a>
+    <a href="#monitores-de-pago-vs-byteCraft">Ventajas de usar ByteCraft »</a>
+    .
   </p>
 
   <p>
