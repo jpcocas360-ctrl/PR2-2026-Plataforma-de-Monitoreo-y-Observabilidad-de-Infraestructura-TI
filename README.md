@@ -5,9 +5,9 @@
   <p>
     <a href="#instalación"><strong>Despliegue »</strong></a>
     .
-    <a href="##arquitectura-y-diseño">Arquitectura</a>
+    <a href="#arquitectura-y-diseño">Arquitectura</a>
     .
-    <a href="##monitores-de-pago-vs.-byteCraft">Ventajas de usar ByteCraft</a>
+    <a href="#monitores-de-pago-vs.-byteCraft">Ventajas de usar ByteCraft</a>
   </p>
 
   <p>
