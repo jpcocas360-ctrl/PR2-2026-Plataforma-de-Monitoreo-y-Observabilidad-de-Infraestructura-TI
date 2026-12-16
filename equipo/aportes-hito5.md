@@ -14,3 +14,12 @@ Estado al 16 de diciembre de 2026. Registro de aportes funcionales para revisar 
 - Gabriel mantiene su despliegue independiente como contingencia manual. Puede demostrar los servicios locales aunque el maestro no esté disponible. No se ha implementado réplica de bases de datos ni conmutación automática.
 
 Antes de la defensa, confirmar entre los tres integrantes este registro y adjuntar solo evidencias reales, sin credenciales ni identificadores de notificación. Si la integración de varias VM todavía no se ha ejecutado, presentarla como siguiente prueba, no como resultado ya verificado.
+
+## Registro del segundo despliegue (16/12/2026)
+
+- Entorno: PC Windows con VirtualBox, VM PCvirtual, Ubuntu 26.04 LTS. Se recuperó el acceso al sistema, se amplió el volumen lógico raíz de 12 a 22 GB aproximadamente, y se configuraron red NAT y SSH para administración desde Windows.
+- Se clonó el repositorio en `bytecraft`, se preparó el archivo `.env` local (sin publicar credenciales) y se inició la pila con `docker compose -f docker-compose.yml -f docker-compose.portal.yml up -d`.
+- Se comprobaron los cinco contenedores (Node Exporter, Prometheus, Grafana, Alertmanager y portal SaaS), el acceso local por túnel SSH y los dos targets UP (agente local y Prometheus; una VM). El portal mostró CPU, RAM, disco y actividad de red.
+- Prueba controlada: `stress-ng --cpu 2 --cpu-load 100 --timeout 60s`; resultado registrado: 2 trabajadores completados, 0 fallos, duración total 1 min 12,91 s. Pendiente verificar la gráfica y el ciclo de alerta de esta ejecución. No se configuraron ni validaron canales externos desde esta instalación secundaria.
+- La configuración base incluye cinco reglas activas: CPU >85 %, RAM >85 %, disco raíz >80 %, carga media de 1 min >2,0 y tráfico RX+TX >5 242 880 B/s por interfaz distinta de loopback; condición sostenida 10 s y evaluada cada 5 s. El catálogo también ofrece descartes de paquetes como sensor opcional (no activo en el archivo base). Ver [reglas](../infra/prometheus/alert_rules.yml) y [configuración](../infra/prometheus/prometheus.yml).
+- Contingencia: el despliegue secundario es independiente y permite demostrar el sistema localmente si el maestro no está disponible. No equivale a respaldo de históricos sincronizado, ni a alta disponibilidad. La incorporación de agentes de Juan Pablo al maestro se valida cuando las instancias remotas aparezcan UP; no confundir los servicios locales con máquinas distintas.
