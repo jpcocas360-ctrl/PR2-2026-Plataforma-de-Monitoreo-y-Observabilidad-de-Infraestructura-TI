@@ -7,8 +7,8 @@
     .
     <a href="#arquitectura-y-diseño">Arquitectura »</a>
     .
-    <a href="#monitores-de-pago-vs-byteCraft">Ventajas de usar ByteCraft »</a>
-    .
+    <a href="#monitores-de-pago-vs-bytecraft">Ventajas de usar ByteCraft »</a>
+    
   </p>
 
   <p>
@@ -17,17 +17,33 @@
     <img src="https://img.shields.io/badge/Grafana-Dashboards-F46800?style=flat-square&logo=grafana&logoColor=white" alt="Grafana" />
     <img src="https://img.shields.io/badge/Alertas-WhatsApp%20%7C%20Telegram%20%7C%20Discord-25D366?style=flat-square" alt="Omnicanal" />
     <img src="https://img.shields.io/badge/Metodología-UWE-1F252E?style=flat-square" alt="UWE" />
+    
   </p>
+  <!--IMAGEN PRINCIPAL DEL OVERVIEW DEL PORTAL-->
+  <div align="center">
+    <img width="1366" height="699" alt="image" src="https://github.com/user-attachments/assets/a285401e-9c68-4ec7-8b53-e9b055cd0b5a" />
+  </div>  
 </div>
-<!-- ===================================================================== -->
-<!-- HUECO 1: CAPTURA PRINCIPAL DEL PORTAL (OVERVIEW + MÉTRICAS EN VIVO)   -->
-<!-- Tip: Borra este comentario, haz clic aquí y presiona Ctrl + V         -->
-<!-- ===================================================================== -->
-<div align="center">
-  <!-- [PEGAR AQUÍ CAPTURA DE PANTALLA DE LA VISTA OVERVIEW DEL PORTAL] -->
-<img width="1366" height="699" alt="image" src="https://github.com/user-attachments/assets/a285401e-9c68-4ec7-8b53-e9b055cd0b5a" />
 
-</div>
+## Sistemas Operativos Soportados
+
+<p align="center">
+  <!--<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/windows8/windows8-original.svg" width="55" height="55" alt="Windows" title="Windows 10 / 11 / Server" />
+  &nbsp;&nbsp;&nbsp;-->
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" width="55" height="55" alt="Linux" title="Linux Multi-Distro" />
+  &nbsp;&nbsp;&nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/ubuntu/ubuntu-plain.svg" width="50" height="50" alt="Ubuntu" title="Ubuntu" />
+  &nbsp;&nbsp;&nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/debian/debian-original.svg" width="50" height="50" alt="Debian" title="Debian" />
+  &nbsp;&nbsp;&nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fedora/fedora-original.svg" width="50" height="50" alt="Fedora" title="Fedora / RHEL" />
+  &nbsp;&nbsp;&nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/archlinux/archlinux-original.svg" width="50" height="50" alt="Arch Linux" title="Arch Linux" />
+</p>
+
+<p align="center">
+  <strong>Compatible con imágenes ISO de cualquier distribución Linux</strong> (Ubuntu, Debian, Fedora, CentOS/RHEL, Arch, etc.) mediante agentes ligeros.
+</p>
 
 ## ¿Qué es ByteCraft Infrastructure Manager?
 
@@ -117,7 +133,7 @@ Dashboards Históricos Grafana:
     http://localhost:3000
    ```
 ## Incorporar Nuevos Servidores o VMs Cliente
-En cada máquina virtual o servidor Linux que se desee monitorear (en la misma red LAN/Bridged o mediante VPN Tailscale/WireGuard), ejecutar:
+En cada máquina virtual o servidor Linux que se desee monitorear (en la misma red LAN/Bridged o mediante VPN Tailscale/WireGuard):
 ```bash
     curl -sSL http://<IP_SERVIDOR_MAESTRO>:8080/install.sh | sudo bash
 ```
@@ -130,7 +146,7 @@ En cada máquina virtual o servidor Linux que se desee monitorear (en la misma r
 | Alertas | Limitado | ✅ Incluye whatsapp, telegram y discord |
 | Reportes | Limitado | ✅ Ilimitados|
 | Acceso al código fuente | Privado | ✅ Opensource |
-
+| Soporte multiplataforma (Linux Multi-Distro) | Limitado / Según plan | ✅ Cualquier distro Linux |
 ---
 
 ## Equipo de Desarrollo
