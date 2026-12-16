@@ -4,9 +4,9 @@ Estado al 16 de diciembre de 2026. Registro de aportes funcionales para revisar 
 
 | Integrante | Aporte al cierre | Evidencia o estado | Parte de exposición |
 | --- | --- | --- | --- |
-| Juan Gabriel Ortega Orellana (Gabokino) | Documentación y preparación de la presentación; despliegue independiente de ByteCraft en Ubuntu 26.04 LTS / VirtualBox; configuración de Docker Compose y túnel SSH; ejecución de prueba controlada de CPU e integración de tres máquinas virtuales en su instancia secundaria. | El 16/12 se verificaron los cinco contenedores, la prueba stress-ng (2 trabajadores, 0 fallos) y el inventario del portal con tres VM y Prometheus en línea a las 16:36. Pendiente comprobar gráficas y alertas de la prueba de carga. | 1-5 |
-| Juan Pablo Coca Soliz (jpcocas360-ctrl) | Preparación de máquinas virtuales cliente para ampliar el monitoreo; apoyo en red y registro de agentes en el servidor maestro; preparación de la explicación de la arquitectura. | Una VM cliente (ubuntito) quedó registrada en la instancia de Nathan y fue verificada en el Prometheus y el inventario de Gabriel. Pendiente confirmar la lista completa de targets UP del maestro. | 6-10 |
-| Nathan Ezequiaz Torrico | Implementación del entorno principal de ByteCraft con portal, Prometheus, Grafana, Node Exporter y Alertmanager; documentación de arquitectura y navegación; validación de alertas y recuperación. | [Registro MVP del 06/12](../docs/pruebas/registro-mvp.md), [evidencias de prueba](../docs/pruebas/) y [README](../README.md). Recibió métricas del agente de Gabriel y su API respondió ok:true al registro. El agente de Nathan también aparece en línea en el portal de Gabriel. Pendiente verificar todos los targets UP del maestro y la identificación de hosts en alertas. | 11-15 |
+| Juan Gabriel Ortega Orellana (Gabokino) | Documentación y preparación de la presentación; despliegue independiente de ByteCraft en Ubuntu 26.04 LTS / VirtualBox; configuración de Docker Compose y túnel SSH; ejecución de prueba controlada de CPU e integración de tres máquinas virtuales en su instancia secundaria. | El 16/12 se verificaron los cinco contenedores, la prueba stress-ng (2 trabajadores, 0 fallos) y el inventario del portal con tres VM y Prometheus en línea a las 16:36. Pendiente comprobar gráficas y alertas de la prueba de carga. | 1-6 |
+| Juan Pablo Coca Soliz (jpcocas360-ctrl) | Preparación de máquinas virtuales cliente para ampliar el monitoreo; apoyo en red y registro de agentes en el servidor maestro; preparación de la explicación de la arquitectura. | Una VM cliente (ubuntito) quedó registrada en la instancia de Nathan y fue verificada en el Prometheus y el inventario de Gabriel. Pendiente confirmar la lista completa de targets UP del maestro. | 7-12 |
+| Nathan Ezequiaz Torrico | Implementación del entorno principal de ByteCraft con portal, Prometheus, Grafana, Node Exporter y Alertmanager; documentación de arquitectura y navegación; validación de alertas y recuperación. | [Registro MVP del 06/12](../docs/pruebas/registro-mvp.md), [evidencias de prueba](../docs/pruebas/) y [README](../README.md). Recibió métricas del agente de Gabriel y su API respondió ok:true al registro. El agente de Nathan también aparece en línea en el portal de Gabriel. Pendiente verificar todos los targets UP del maestro y la identificación de hosts en alertas. | 13-18 |
 
 ## Integración final
 - Nathan mantiene el servidor maestro y demuestra el flujo de métricas, visualización, alertas y reportes.
@@ -33,3 +33,15 @@ Antes de la defensa, confirmar entre los tres integrantes este registro y adjunt
 - Gabriel incorporó el destino de Nathan, validó y recargó la configuración de Prometheus. En la captura del portal Monitors, sincronizada a las 16:36, los hosts pcvirtual (Gabriel), ubuntito (Juan Pablo) y nathan, además del motor Prometheus, aparecen EN LÍNEA. Son **tres máquinas virtuales y cuatro destinos**, no cuatro máquinas.
 - Resultado: se comprobó monitoreo remoto de múltiples equipos desde la instancia secundaria, así como conectividad y registro de Gabriel en la instancia principal. Queda documentar una captura equivalente del maestro y validar el disparo y la resolución de alertas por host. No se demostró sincronización de históricos ni failover automático.
 - Las direcciones privadas asignadas por DHCP, los tokens y las credenciales no se publican en este registro. Conservar las capturas originales como evidencia interna del equipo.
+
+## Evidencia técnica y reparto ampliado de la defensa (16/12/2026)
+
+La captura de Prometheus Targets de las 16:42 confirmó **3/3 destinos Node Exporter UP** y **1/1 destino Prometheus UP**, en concordancia con el inventario Monitors de las 16:36. Los tres hosts Linux se distinguen del propio motor Prometheus. Son resultados de la instancia secundaria de Gabriel en la red Ethernet del laboratorio. Las pruebas de notificación por host remoto y la sincronización de históricos siguen pendientes.
+
+| Integrante | Diapositivas | Temas |
+| --- | --- | --- |
+| Juan Gabriel Ortega | 1-6 | Presentación, problemática, prueba inicial, notificación, objetivos, portal y segundo despliegue. |
+| Juan Pablo Coca | 7-12 | Servicios, arquitectura, red Ethernet, navegación UWE, sensores y evidencia del inventario de tres máquinas. |
+| Nathan Torrico | 13-18 | Reglas de alerta, reportes, prueba original de CPU, evidencia de Targets, demostración y conclusiones. |
+
+La presentación actualizada incluye las dos capturas reales de Monitors y Targets. Se mantienen las capturas de la demostración inicial para distinguir el ensayo previo de la validación multi-VM del 16 de diciembre. Las capturas originales se conservan como evidencia interna; no se publican direcciones privadas, credenciales ni tokens.
