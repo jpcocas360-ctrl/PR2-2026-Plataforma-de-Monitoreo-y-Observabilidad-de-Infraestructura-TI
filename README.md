@@ -74,7 +74,7 @@ Activación inmediata de reglas preconfiguradas para toda la flota o creación d
 ### 3. Centro de Auditoría y Bóveda Histórica (`Reports`)
 Cálculo automático de disponibilidad (`SLA %`), vista previa consolidada y almacenamiento persistente para auditorías gerenciales.
 
-<!-- [PEGAR AQUÍ CAPTURA DE LA PESTAÑA REPORTS Y SU HISTORIAL] -->
+<!-- [CAPTURA DE LA PESTAÑA REPORTS Y SU HISTORIAL] -->
 <img width="1364" height="702" alt="image" src="https://github.com/user-attachments/assets/44c7e25e-3132-4fad-840c-311d35033f5a" />
 <img width="1366" height="695" alt="image" src="https://github.com/user-attachments/assets/66d53534-257e-40bb-8b5a-93864d449bde" />
 
@@ -82,7 +82,8 @@ Cálculo automático de disponibilidad (`SLA %`), vista previa consolidada y alm
 ### 4. Notificaciones Móviles Omnicanal (`WhatsApp / Telegram / Discord`)
 Evidencia de disparo y resolución automática de alertas en tiempo real tras pruebas de estrés de CPU y carga del sistema.
 
-<!-- [PEGAR AQUÍ CAPTURA DE LAS ALERTAS RECIBIDAS EN WHATSAPP / DISCORD / TELEGRAM] -->
+<!-- [CAPTURA DE LAS ALERTAS RECIBIDAS EN WHATSAPP / DISCORD / TELEGRAM] -->
+<img width="929" height="736" alt="image" src="https://github.com/user-attachments/assets/7fcb85b7-81b8-4cbe-b796-c312c1c26128" />
 <img width="1293" height="724" alt="image" src="https://github.com/user-attachments/assets/b3185d2e-b64a-4b74-8dfb-6abdde633bbb" />
 <img width="1366" height="740" alt="image" src="https://github.com/user-attachments/assets/77a534f9-2df0-445c-8823-d6bd6b8dd925" />
 
